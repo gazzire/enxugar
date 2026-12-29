@@ -1,24 +1,24 @@
-# enxugar
+# ON/OFF - Claude
 
 **English** | [Português](README.pt-BR.md)
 
 See which MCP servers, plugins and skills you installed in Claude Code and do not use.
 
-It only reads local files. It changes nothing, uses no network and calls no AI.
+Despite the name, it does not turn anything on or off: it lists, and you decide. It only reads local files. It changes nothing, uses no network and calls no AI.
 
 ## Use
 
 Needs Node 18 or newer.
 
 ```sh
-git clone https://github.com/gazzire/enxugar.git
-cd enxugar
-node enxugar.mjs
+git clone https://github.com/gazzire/on-off-claude.git
+cd on-off-claude
+node on-off-claude.mjs
 ```
 
 ```sh
-node enxugar.mjs --days 90 path/to/project
-node enxugar.mjs --lang pt
+node on-off-claude.mjs --days 90 path/to/project
+node on-off-claude.mjs --lang pt
 ```
 
 ## What you get

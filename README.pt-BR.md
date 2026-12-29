@@ -1,24 +1,24 @@
-# enxugar
+# ON/OFF - Claude
 
 [English](README.md) | **Português**
 
 Veja quais servidores MCP, plugins e skills você instalou no Claude Code e não usa.
 
-Ele só lê arquivos do computador. Não muda nada, não usa internet e não chama IA.
+Apesar do nome, ele não liga nem desliga nada: ele lista, e você decide. Ele só lê arquivos do computador. Não muda nada, não usa internet e não chama IA.
 
 ## Como usar
 
 Precisa de Node 18 ou mais novo.
 
 ```sh
-git clone https://github.com/gazzire/enxugar.git
-cd enxugar
-node enxugar.mjs
+git clone https://github.com/gazzire/on-off-claude.git
+cd on-off-claude
+node on-off-claude.mjs
 ```
 
 ```sh
-node enxugar.mjs --days 90 caminho/do/projeto
-node enxugar.mjs --lang pt
+node on-off-claude.mjs --days 90 caminho/do/projeto
+node on-off-claude.mjs --lang pt
 ```
 
 ## O que aparece
