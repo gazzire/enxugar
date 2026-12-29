@@ -23,7 +23,7 @@ test("warns when there is no history", () => {
 
 test("runs from the command line", () => {
   const { configDir, project } = fixture({ "config/skills/write/SKILL.md": "" });
-  const script = fileURLToPath(new URL("../enxugar.mjs", import.meta.url));
+  const script = fileURLToPath(new URL("../on-off-claude.mjs", import.meta.url));
   const text = execFileSync(process.execPath, [script, "--days", "7", project], {
     env: { ...process.env, CLAUDE_CONFIG_DIR: configDir, LANG: "en_US.UTF-8" },
     encoding: "utf8",
