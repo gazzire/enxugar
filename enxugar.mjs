@@ -5,10 +5,12 @@ import { join, resolve } from "node:path";
 import { inventory } from "./src/inventory.mjs";
 import { usage } from "./src/usage.mjs";
 import { render, summarize } from "./src/report.mjs";
-
-const HELP = "Usage: enxugar [--days 30] [project-folder]";
+import { pickLang, TEXT } from "./src/lang.mjs";
 
 const args = process.argv.slice(2);
+const flag = args.indexOf("--lang");
+const lang = pickLang(flag >= 0 ? args.splice(flag, 2)[1] ?? "" : undefined);
+const HELP = TEXT[lang].usage;
 if (args.includes("--help")) {
   console.log(HELP);
   process.exit(0);
@@ -28,4 +30,4 @@ const stateFile = join(custom ?? homedir(), ".claude.json");
 
 const installed = inventory({ configDir, stateFile, project });
 const use = await usage({ configDir, since: Date.now() - days * 864e5 });
-console.log(render(summarize(installed, use), { days, project, files: use.files, problems: installed.problems }));
+console.log(render(summarize(installed, use), { days, project, files: use.files, problems: installed.problems, lang }));
