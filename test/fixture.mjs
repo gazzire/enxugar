@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 export function fixture(files) {
-  const root = mkdtempSync(join(tmpdir(), "enxugar-"));
+  const root = mkdtempSync(join(tmpdir(), "on-off-claude-"));
   for (const [name, content] of Object.entries(files)) {
     const file = join(root, name);
     mkdirSync(dirname(file), { recursive: true });

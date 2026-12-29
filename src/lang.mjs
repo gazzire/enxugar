@@ -1,7 +1,7 @@
 // Every text shown to the user, in English and Portuguese.
 export const TEXT = {
   en: {
-    usage: "Usage: enxugar [--days 30] [--lang en|pt] [project-folder]",
+    usage: "Usage: on-off-claude [--days 30] [--lang en|pt] [project-folder]",
     header: (days, files, project) => `Last ${days} days | ${files} history files | project: ${project}`,
     noHistory: "NO HISTORY: nothing below proves that something is unused.",
     mcp: "MCP servers",
@@ -16,7 +16,7 @@ export const TEXT = {
     footer: "UNUSED = no use in the history that was read. Check before turning anything off.",
   },
   pt: {
-    usage: "Uso: enxugar [--days 30] [--lang en|pt] [pasta-do-projeto]",
+    usage: "Uso: on-off-claude [--days 30] [--lang en|pt] [pasta-do-projeto]",
     header: (days, files, project) => `Últimos ${days} dias | ${files} arquivos de histórico | projeto: ${project}`,
     noHistory: "SEM HISTÓRICO: nada abaixo prova que algo está sem uso.",
     mcp: "Servidores MCP",
