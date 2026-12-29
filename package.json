@@ -1,0 +1,10 @@
+{
+  "name": "enxugar",
+  "version": "1.0.0",
+  "description": "Find unused MCP servers, plugins and skills in Claude Code",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "enxugar": "enxugar.mjs" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" }
+}
