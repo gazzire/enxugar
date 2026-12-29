@@ -1,4 +1,5 @@
 // Crosses what is installed with what was used.
+import { TEXT } from "./lang.mjs";
 
 // Claude Code replaces special characters with "_" in MCP tool names.
 const toolName = (name) => name.replace(/[^A-Za-z0-9_-]/g, "_");
@@ -20,25 +21,26 @@ export function summarize(installed, use) {
   return { mcp: mcp.sort(bySize), plugins: plugins.sort(bySize), skills: skills.sort(bySize), outside: outside.sort(bySize) };
 }
 
-export function render(summary, { days, project, files, problems }) {
-  const out = [`Last ${days} days | ${files} history files | project: ${project}`];
-  if (!files) out.push("", "NO HISTORY: nothing below proves that something is unused.");
+export function render(summary, { days, project, files, problems, lang = "en" }) {
+  const t = TEXT[lang];
+  const out = [t.header(days, files, project)];
+  if (!files) out.push("", t.noHistory);
   const section = (title, rows) => {
     out.push("", `## ${title} (${rows.length})`);
-    if (!rows.length) out.push("none found");
+    if (!rows.length) out.push(t.none);
     for (const row of rows) {
-      const note = row.hooks ? "  (has hooks that run by themselves, cannot be measured)" : "";
-      out.push(`${row.uses ? "used  " : "UNUSED"}  ${String(row.uses).padStart(4)}x  ${row.name}${note}`);
+      const note = row.hooks ? t.hooks : "";
+      out.push(`${row.uses ? t.used : t.unused}  ${String(row.uses).padStart(4)}x  ${row.name}${note}`);
     }
   };
-  section("MCP servers", summary.mcp);
-  section("Plugins", summary.plugins);
-  section("Skills", summary.skills);
+  section(t.mcp, summary.mcp);
+  section(t.plugins, summary.plugins);
+  section(t.skills, summary.skills);
   if (summary.outside.length) {
-    out.push("", "## Used MCP servers not listed in these files (connectors or plugins)");
+    out.push("", `## ${t.outside}`);
     for (const row of summary.outside) out.push(`${String(row.uses).padStart(12)}x  ${row.name}`);
   }
-  for (const file of problems) out.push("", `WARNING: could not read ${file}`);
-  out.push("", "UNUSED = no use in the history that was read. Check before turning anything off.");
+  for (const file of problems) out.push("", t.warning(file));
+  out.push("", t.footer);
   return out.join("\n");
 }
