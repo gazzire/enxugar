@@ -29,6 +29,14 @@ used       4x  write-docs
 UNUSED     0x  old-helper
 ```
 
+## Disk space
+
+How much Claude Code and Codex use, per folder, what is old and the largest old conversations. It reads only names, sizes and dates, and removes nothing.
+
+```sh
+node on-off-claude.mjs --space --days 90
+```
+
 ## Limits
 
 - Claude Code only.
