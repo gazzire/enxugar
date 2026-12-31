@@ -29,6 +29,14 @@ usado      4x  escrever-textos
 PARADO     0x  ajudante-antigo
 ```
 
+## Espaço em disco
+
+Quanto o Claude Code e o Codex ocupam, por pasta, o que é antigo e as maiores conversas antigas. Lê só nomes, tamanhos e datas, e não apaga nada.
+
+```sh
+node on-off-claude.mjs --space --days 90
+```
+
 ## Limites
 
 - Só funciona com o Claude Code.
