@@ -1,3 +1,5 @@
+![ON/OFF](capa-onoff-final-animado.gif)
+
 # ON/OFF - Claude
 
 **English** | [Português](README.pt-BR.md)
