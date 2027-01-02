@@ -1,4 +1,4 @@
-![ON/OFF](capa-onoff-final-animado.gif)
+![ON/OFF](capa-onoff-grande.gif)
 
 # ON/OFF - Claude
 
